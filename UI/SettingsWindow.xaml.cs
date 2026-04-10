@@ -1,8 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using Lyover.Models;
+using Button = System.Windows.Controls.Button;
 
 namespace Lyover.UI;
 

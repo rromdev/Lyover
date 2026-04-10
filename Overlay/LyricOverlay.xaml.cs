@@ -5,6 +5,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using Lyover.Models;
+using Point = System.Windows.Point;
 
 namespace Lyover.Overlay;
 
