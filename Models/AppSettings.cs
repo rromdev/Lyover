@@ -1,8 +1,9 @@
+using System.IO;
 using System.Text.Json;
 
 namespace Lyover.Models;
 
-public class AppSettings
+public record AppSettings
 {
     // ── Display ──────────────────────────────────────────────────────────────
     public string  FontFamily        { get; set; } = "Segoe UI";
@@ -39,7 +40,7 @@ public class AppSettings
     public bool    StartMinimized   { get; set; } = false;
 
     // ── Persistence ──────────────────────────────────────────────────────────
-    private static readonly string Path = System.IO.Path.Combine(
+    private static readonly string Path = System.IO.Path.Combine(  // explicit to avoid conflict
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "Lyover", "settings.json");
 
@@ -47,8 +48,8 @@ public class AppSettings
     {
         try
         {
-            if (File.Exists(Path))
-                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(Path)) ?? new();
+            if (System.IO.File.Exists(Path))
+                return JsonSerializer.Deserialize<AppSettings>(System.IO.File.ReadAllText(Path)) ?? new();
         }
         catch { }
         return new();
@@ -58,8 +59,8 @@ public class AppSettings
     {
         try
         {
-            Directory.CreateDirectory(System.IO.Path.GetDirectoryName(Path)!);
-            File.WriteAllText(Path, JsonSerializer.Serialize(this,
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(Path)!);
+            System.IO.File.WriteAllText(Path, JsonSerializer.Serialize(this,
                 new JsonSerializerOptions { WriteIndented = true }));
         }
         catch { }

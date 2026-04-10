@@ -1,3 +1,4 @@
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Forms;
@@ -43,7 +44,7 @@ public partial class App : System.Windows.Application
     {
         base.OnStartup(e);
 
-        var dataDir = Path.Combine(
+        var dataDir = System.IO.Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Lyover");
 
         _settings = AppSettings.Load();

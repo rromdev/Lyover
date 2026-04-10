@@ -5,7 +5,10 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using Lyover.Models;
-using Point = System.Windows.Point;
+using Point         = System.Windows.Point;
+using Color         = System.Windows.Media.Color;
+using ColorConverter = System.Windows.Media.ColorConverter;
+using FontFamily    = System.Windows.Media.FontFamily;
 
 namespace Lyover.Overlay;
 

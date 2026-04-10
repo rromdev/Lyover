@@ -2,7 +2,12 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using Lyover.Models;
-using Button = System.Windows.Controls.Button;
+using Button         = System.Windows.Controls.Button;
+using Color          = System.Windows.Media.Color;
+using ColorConverter = System.Windows.Media.ColorConverter;
+using FontFamily     = System.Windows.Media.FontFamily;
+using Brushes        = System.Windows.Media.Brushes;
+using MessageBox     = System.Windows.MessageBox;
 
 namespace Lyover.UI;
 
@@ -21,7 +26,7 @@ public partial class SettingsWindow : Window
     public SettingsWindow(AppSettings settings)
     {
         InitializeComponent();
-        _settings = settings with { };  // shallow copy
+        _settings = settings with { };  // record copy
         _textColor = settings.TextColor;
         _bgColor   = settings.BackgroundColor;
         _selectedAnchor = settings.Anchor;
