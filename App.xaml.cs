@@ -69,7 +69,8 @@ public partial class App : System.Windows.Application
     // ─── SMTC ────────────────────────────────────────────────────────────────
     private void OnTrackChanged(NowPlaying? np)
     {
-        Dispatcher.Invoke(async () =>
+        // InvokeAsync handles async lambdas correctly (Invoke does not await them)
+        Dispatcher.InvokeAsync(async () =>
         {
             if (np == null || !np.IsPlaying)
             {
