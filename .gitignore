@@ -1,35 +1,22 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.pyc
-.Python
-*.egg-info/
-dist/
-build/
-*.egg
-venv/
-.venv/
-env/
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
 
-# PyInstaller
-*.spec
-dist/
-build/
+# Published exe
+publish/
 
-# App data
-~/.lyriclay/
+# App data (user-specific)
+*.db
+*.log
 
 # IDE
 .idea/
 .vscode/
 *.swp
-*.swo
 .DS_Store
-
-# Logs
-*.log
 
 # Secrets
 .env
